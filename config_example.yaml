@@ -1,0 +1,26 @@
+# Example configuration for the scorecard pipeline (Google Gemini / ADK).
+#
+# Copy to config.yaml in the same directory (config.yaml is gitignored):
+#   cp config_example.yaml config.yaml
+# Then set your API key via environment variable (recommended) or edit
+# gemini.api_key below. Do not commit config.yaml with a real key.
+
+gemini:
+  # Model id passed to the GenAI SDK (see Google model docs for current names).
+  model: gemini-flash-lite-latest
+
+  # Sampling parameters for LlmAgent narrative steps.
+  temperature: 0.2
+  top_p: 0.95
+  max_output_tokens: 8192
+
+  # Name of the environment variable holding the API key (default: GEMINI_API_KEY).
+  # GOOGLE_API_KEY is also accepted by the loader when set in the environment.
+  api_key_env: GEMINI_API_KEY
+
+  # Optional: inline API key for local use only. Prefer GEMINI_API_KEY or
+  # GOOGLE_API_KEY in the shell instead of storing secrets in a file.
+  # api_key: "your-key-here"
+
+  # HTTP timeout for long-running agent calls (milliseconds).
+  http_timeout_ms: 900000
